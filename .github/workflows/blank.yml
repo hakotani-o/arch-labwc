@@ -38,13 +38,13 @@ jobs:
       # ビルド情報をテキストファイルとして保存（Releaseのbodyの代わり）
       - name: Create build info
         run: |
-          cat << EOF > ./images/build-info.txt
+          cat << EOF > ./build-info.txt
           Orange Pi 5 / 5 PLUS ディスクイメージ with Mesa for Rockchip
           ビルド日時: ${{ steps.date.outputs.now }}
           ベースカーネル: ${{ steps.kernel.outputs.kernel_version }}
           # Mesa バージョン: ${{ steps.mesa.outputs.release_mesa_info }}
           EOF
-          sudo chown -R runner:runner ./images/build-info.txt
+          sudo chown -R runner:runner ./build-info.txt
 
       - name: Upload a disk image
         uses: actions/upload-artifact@v4
@@ -52,7 +52,7 @@ jobs:
           # 注意: Artifactのnameには「/」などの記号が使えないためハイフン等にします
           name: Orange-Pi-5-5-PLUS-Disk-Image-Build-${{ github.run_number }}
           path: |
-            ./images/*
-            ./kernel/*
+            ./*.pkg.tar.gz
+            ./build-info.txt
           retention-days: 30
           if-no-files-found: error
