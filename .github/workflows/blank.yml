@@ -19,7 +19,6 @@ jobs:
         run: |
           chmod +x *.sh
           ./control-main.sh
-          sudo chmod 777 images
 
       - name: Get current date
         id: date
@@ -34,7 +33,7 @@ jobs:
       #  run: echo "release_mesa_info=$(cat ./overlay/rel.txt)" >> $GITHUB_OUTPUT
 
       - name: Fix file permissions
-        run: sudo chown -R runner:runner ./overlay/* ./kernel/* ./images/*
+        run: sudo chown -R runner:runner ./*
 
       # ビルド情報をテキストファイルとして保存（Releaseのbodyの代わり）
       - name: Create build info
