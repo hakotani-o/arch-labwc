@@ -18,7 +18,7 @@ jobs:
       - name: Build disk images
         run: |
           chmod +x *.sh
-          ./main-control.sh
+          ./control-main.sh
           sudo chmod 777 images
 
       - name: Get current date
