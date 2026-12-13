@@ -26,11 +26,11 @@ jobs:
 
       - name: Get kernel version
         id: kernel
-        run: echo "kernel_version=$(cat ./overlay/kernel_version)" >> $GITHUB_OUTPUT
+        run: echo "kernel_version=$(cat ./kernel_version)" >> $GITHUB_OUTPUT
 
       #- name: Mesa version
       #  id: mesa
-      #  run: echo "release_mesa_info=$(cat ./overlay/rel.txt)" >> $GITHUB_OUTPUT
+      #  run: echo "release_mesa_info=$(cat ./rel.txt)" >> $GITHUB_OUTPUT
 
       - name: Fix file permissions
         run: sudo chown -R runner:runner ./*
