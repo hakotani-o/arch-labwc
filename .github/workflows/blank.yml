@@ -53,6 +53,7 @@ jobs:
           name: Orange-Pi-5-5-PLUS-Disk-Image-Build-${{ github.run_number }}
           path: |
             ./*.pkg.tar.gz
+            ./*.img.xz
             ./build-info.txt
           retention-days: 30
           if-no-files-found: error
