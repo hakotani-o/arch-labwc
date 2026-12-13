@@ -52,7 +52,7 @@ jobs:
           # 注意: Artifactのnameには「/」などの記号が使えないためハイフン等にします
           name: Orange-Pi-5-5-PLUS-Disk-Image-Build-${{ github.run_number }}
           path: |
-            ./*.pkg.tar.gz
+            ./*.pkg.tar.xz
             ./*.img.xz
             ./build-info.txt
           retention-days: 30
