@@ -204,14 +204,14 @@ EOF_CHROME
 #JFLimさんが動かしていたものと同じ「Xfce (Wayland)」をSDDMのメニューに出現させるため、以下のデスクトップエントリーファイルを生成します。
 
 # 【Xfce Wayland対応】SDDM用のセッションファイルを作成
-#mkdir -p ./mnt/usr/share/wayland-sessions
-#cat << 'EOF_XFCE_WAY' > ./mnt/usr/share/wayland-sessions/xfce-wayland.desktop
-#[Desktop Entry]
-#Version=1.0
-#Name=Xfce (Wayland)
-#Comment=Run Xfce with Labwc backend
-#Exec=startxfce4 --wayland
-#Type=Application
-#DesktopNames=XFCE
-#EOF_XFCE_WAY
+mkdir -p ./mnt/usr/share/wayland-sessions
+cat << 'EOF_XFCE_WAY' > ./mnt/usr/share/wayland-sessions/xfce-wayland.desktop
+[Desktop Entry]
+Version=1.0
+Name=Xfce (Wayland)
+Comment=Run Xfce with Labwc backend
+Exec=startxfce4 --wayland
+Type=Application
+DesktopNames=XFCE
+EOF_XFCE_WAY
 
