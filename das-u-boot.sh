@@ -94,7 +94,7 @@ echo ""
 # ---------------------------------------------------------
 # 3. U-Boot のクローンとビルド
 # ---------------------------------------------------------
-git clone --depth 1 https://gitlab.com/u-boot/u-boot.git -b v2026.04
+git clone --depth 1 https://gitlab.com/u-boot/u-boot.git -b v2025.04
 cd u-boot
 
 if [ ! -f "configs/$1" ]; then
