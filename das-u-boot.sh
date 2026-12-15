@@ -19,8 +19,8 @@ if [ "$IS_ARCH" -eq 0 ]; then
     sudo apt-get update && sudo apt-get -y install build-essential gcc-aarch64-linux-gnu bison \
     debootstrap flex libssl-dev bc rsync kmod cpio xz-utils fakeroot parted \
     udev dosfstools uuid-runtime device-tree-compiler python3 \
-    python-is-python3 fdisk debhelper python3-pyelftools python3-setuptools \
-    python3-pkg-resources swig libfdt-dev libpython3-dev gawk \
+    python-is-python3 fdisk debhelper python3-pyelftools \
+    swig libfdt-dev libpython3-dev gawk \
     git ncurses-dev libelf-dev libgnutls28-dev libdw-dev curl
 else
     # Arch Linux 系
@@ -54,6 +54,14 @@ cd arm64
 if [ "$IS_ARCH" -eq 1 ]; then
     echo "Setting up Python venv for Arch Linux..."
     python -m venv venv
+    source "$(pwd)/venv/bin/activate"
+    pip install --upgrade pip
+    pip install "setuptools<82" pyelftools pylibfdt
+else
+    echo "Setting up Python venv for Debian..."
+    sudo apt-get update
+    sudo apt-get install -y python3-venv python3-dev libfdt-dev
+    python3 -m venv venv
     source "$(pwd)/venv/bin/activate"
     pip install --upgrade pip
     pip install "setuptools<82" pyelftools pylibfdt
@@ -117,13 +125,8 @@ fi
 echo 'CONFIG_SYS_SOC="rk3588"' >> "configs/$1"
 sed -i 's/#ifndef CONFIG_XPL_BUILD/#ifndef CONFIG_XPL_BUILD\n\n #define BOOT_TARGETS    "nvme scsi mmc"\n\n/' include/configs/rockchip-common.h
 
-if [ "$IS_ARCH" -eq 0 ]; then
-    make clean "$1"
-    make "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
-else
     make NO_SDL=1 CONFIG_PYLIBFDT=n clean "$1"
     make NO_SDL=1 CONFIG_PYLIBFDT=n "${HOST_OPENSSL_FLAGS[@]}" -j$(nproc)
-fi
 
 cp u-boot-rockchip.bin ../..
 echo ""
