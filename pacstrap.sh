@@ -17,7 +17,7 @@ sudo pacman -S --noconfirm --root ./mnt \
     e2fsprogs gvfs udisks2 \
     mkinitcpio linux-firmware util-linux \
     xorg-xwayland ttf-font-awesome otf-font-awesome ttf-nerd-fonts-symbols \
-    adwaita-icon-theme hicolor-icon-theme \
+    adwaita-icon-theme hicolor-icon-theme python-secretstorage　\
     awesome-terminal-fonts ttf-nerd-fonts-symbols grim slurp fcitx5 fcitx5-mozc
 
 #lxqt-wayland-session \
