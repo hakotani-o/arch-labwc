@@ -8,13 +8,22 @@ chmod +x ./mnt/usr/local/bin/firstboot-growroot.sh
 
 # ① 【SDDM対応】setupadmin の自動ログインを設定
 # SDDMは conf.d 形式で設定を流し込むのがArchの標準で、スマートです
-mkdir -p ./mnt/etc/sddm.conf.d
-cat << 'EOF_SDDM' > ./mnt/etc/sddm.conf.d/autologin.conf
-[Autologin]
-User=setupadmin
-#
-Session=labwc.desktop
-EOF_SDDM
+#mkdir -p ./mnt/etc/sddm.conf.d
+#cat << 'EOF_SDDM' > ./mnt/etc/sddm.conf.d/autologin.conf
+#[Autologin]
+#User=setupadmin
+#Session=labwc.desktop
+#EOF_SDDM
+
+# LightDM
+mkdir -p ./$1/etc/lightdm/lightdm.conf.d/
+cat << 'EOF_LIGHTDM' > ./mnt/etc/lightdm/lightdm.conf.d/99-custom.conf
+[Seat:*]
+autologin-guest=false
+autologin-user=setupadmin
+autologin-user-timeout=0
+autologin-session=labwc
+EOF_LIGHTDM
 
 # ③ ウィザードスクリプトの配置
 cat << 'EOF' > ./mnt/usr/local/bin/gui-wizard.sh
@@ -24,37 +33,35 @@ cat << 'EOF' > ./mnt/usr/local/bin/gui-wizard.sh
 export GDK_BACKEND=wayland
 
 # 🌟【もう一味！】もし環境変数が空なら、現在のユーザー(UID:1000)の値を自動セット
-[ -z "$XDG_RUNTIME_DIR" ] && export XDG_RUNTIME_DIR=/run/user/1000
+[ -z "$XDG_RUNTIME_DIR" ] && export XDG_RUNTIME_DIR=/run/user/$(id -u)
 [ -z "$WAYLAND_DISPLAY" ] && export WAYLAND_DISPLAY=wayland-0
-[ -z "$DBUS_SESSION_BUS_ADDRESS" ] && export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+[ -z "$DBUS_SESSION_BUS_ADDRESS" ] && export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus
 
 # 🌟 誤作動する安全チェック（if文）はすべて削除しました！
 
 # ========================================================
 # ここから本番の入力画面
 # ========================================================
-NEW_USER=$(zenity --entry --title="Initial Setup" --text="新しい一般ユーザー名を入力してください:" --width=400)
-
-# キャンセルボタンが押された、または空欄だった場合の安全弁
-# (自動起動のタイミングズレで空文字になった場合も、再起動せずSDDMをリスタートしてやり直します)
-if [ -z "$NEW_USER" ]; then
-    echo "[INFO] User input was empty. Restarting SDDM..." >> /tmp/wizard.log
-    sudo systemctl restart sddm
-    exit 0
-fi
-
-# --- これ以降のパスワード設定やmkinitcpioの処理はそのまま ---
 while true; do
-    PASS1=$(zenity --password --title="Initial Setup" --text="パスワードを設定してください:")
-    PASS2=$(zenity --password --title="Initial Setup" --text="もう一度パスワードを入力してください:")
-    if [ "$PASS1" = "$PASS2" ] && [ ! -z "$PASS1" ]; then
+    NEW_USER=$(zenity --title="Initial Setup" --entry --text="User name:" --width=400)
+    if [ -n "$NEW_USER" ]; then
         break
     fi
-    zenity --error --text="パスワードが一致しないか、空欄です。再入力してください。"
+    zenity --warning --text="User Name" --width=300
 done
 
+while true; do
+    PASS1=$(zenity --entry --hide-text --title="Initial Setup" --text="Pass word 1:" --width=400)
+    PASS2=$(zenity --entry --hide-text --title="Initial Setup" --text="Pass word 2:" --width=400)
+    if [ "$PASS1" = "$PASS2" ] && [ -n "$PASS1" ]; then
+        break
+    fi
+    zenity --error --text="Miss Pass word" --width=350
+done
+
+
 sudo useradd -m -s /bin/bash "$NEW_USER"
-sudo usermod -aG wheel,users,video,render "$NEW_USER"
+sudo usermod -aG wheel,users,video,render,autologin "$NEW_USER"
 echo "$NEW_USER:$PASS1" | sudo chpasswd
 
 
@@ -62,11 +69,11 @@ if [ -f "/etc/mkinitcpio.conf.org" ]; then
     sudo cp /etc/mkinitcpio.conf.org /etc/mkinitcpio.conf
     sudo rm -f /etc/mkinitcpio.conf.org
     (
-        echo "# 復元された設定で initramfs を再構築中..."
+        echo "# Rebuild initramfs"
         sudo mkinitcpio -P 2>&1
 	sudo ldconfig
-        echo "# 再構築が完了しました！"
-    ) | zenity --text-info --title="システム最適化中" --width=600 --height=400 --auto-scroll
+        echo "# Completed！"
+    ) | zenity --text-info --title="mkinitcpio" --width=600 --height=400 --auto-scroll
 fi
 
 # ==========================================
@@ -74,15 +81,15 @@ fi
 # ==========================================
 SELECTED_TZ=$(awk '/^[^#]/ {print $3}' /usr/share/zoneinfo/zone.tab | sort | \
 zenity --list \
-  --title="初期設定 - タイムゾーン Time zone" \
-  --text="タイムゾーンを選択してください:" \
-  --column="タイムゾーン" \
+  --title="Setup -  Time zone" \
+  --text="Select Time zone:" \
+  --column="Time zone" \
   --width=400 --height=450)
 
 if [ -n "$SELECTED_TZ" ]; then
-    # 起動中なので timedatectl がそのまま使えます
-    sudo  ln -s /usr/share/zoneinfo/"$SELECTED_TZ" /etc/localtime
+    sudo timedatectl set-timezone "$SELECTED_TZ" 2>/dev/null || sudo ln -sf /usr/share/zoneinfo/"$SELECTED_TZ" /etc/localtime
 fi
+
 
 
 # ==========================================
@@ -131,7 +138,59 @@ if [ -n "$SELECTED_LANG" ]; then
     sudo sed -i "s/LANG=ja_JP.UTF-8/LANG=$SELECTED_LANG/" /home/$NEW_USER/.config/labwc/environment 
 fi
 
-sudo sed -i "s/setupadmin/$NEW_USER" /etc/sddm.conf.d/autologin.conf
+
+# ========================================================
+# 4.  Autologin labwc/xfce
+# ========================================================
+
+# Target username (change as needed, or retrieve from another zenity prompt)
+TARGET_USER="$NEW_USER"
+CONF_DIR="/etc/lightdm/lightdm.conf.d"
+CONF_FILE="${CONF_DIR}/99-custom.conf"
+
+
+# 1. Select Autologin (Enable / Disable)
+AUTOLOGIN=$(zenity --list \
+    --title="Initial Setup (1/2) - Autologin" \
+    --text="Do you want user '${TARGET_USER}' to log in automatically at startup?" \
+    --radiolist \
+    --column="Select" --column="Option" --column="Description" \
+    TRUE  "ON"  "Enable autologin" \
+    FALSE "OFF" "Disable autologin (require password)" \
+    --width=480 --height=220)
+
+# Exit if cancelled (ESC or close button)
+#[ -z "$AUTOLOGIN" ] && exit 1
+
+# 2. Select Desktop Session
+# Note: Make sure the session names match the .desktop filenames in /usr/share/wayland-sessions/
+if [ "$AUTOLOGIN" = "ON" ]; then
+SESSION=$(zenity --list \
+    --title="Initial Setup (2/2) - Desktop Session" \
+    --text="Please select the Wayland session to use:" \
+    --radiolist \
+    --column="Select" --column="Session" --column="Description" \
+    TRUE  "labwc"        "labwc (Lightweight Wayland compositor)" \
+    FALSE "xfce-wayland" "Xfce (Wayland session)" \
+    --width=480 --height=220)
+fi
+if [ "$AUTOLOGIN" = "ON" ]; then
+{
+        echo "[Seat:*]"
+        echo "autologin-user=${TARGET_USER}"
+        echo "autologin-user-timeout=0"
+        echo "autologin-session=${SESSION}"
+        echo "user-session=${SESSION}"
+} | sudo tee "$CONF_FILE" > /dev/null
+else
+#{
+#       echo "[Seat:*]"
+#       echo "user-session=${SESSION}"
+#} | sudo tee "$CONF_FILE" > /dev/null
+        sudo rm "$CONF_FILE"
+fi
+
+
 sudo cp /etc/sudoers.d/setupadmin /etc/sudoers.d/$NEW_USER
 sudo rm -f /home/setupadmin/.config
 # 次回起動時に setupadmin を完全消去する1回限りのサービスを有効化
