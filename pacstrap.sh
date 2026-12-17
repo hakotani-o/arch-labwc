@@ -10,7 +10,7 @@ sudo rm -rf ./mnt && sudo mkdir ./mnt
 sudo pacstrap ./mnt base vim sudo 
 
 sudo pacman -S --noconfirm --root ./mnt \
-    sddm labwc pcmanfm-qt qt6-wayland \
+    lightdm labwc pcmanfm-qt qt6-wayland \
     waybar qterminal vi xfce4 xfce4-goodies \
     networkmanager network-manager-applet ttf-dejavu noto-fonts-cjk \
     pipewire-pulse alsa-utils pavucontrol zenity cloud-guest-utils \
