@@ -131,7 +131,7 @@ if [ -n "$SELECTED_LANG" ]; then
     sudo sed -i "s/LANG=ja_JP.UTF-8/LANG=$SELECTED_LANG/" /home/$NEW_USER/.config/labwc/environment 
 fi
 
-sudo sed -i "s/setupadmin/$NEW_USER?" /etc/sddm.conf.d/autologin.conf
+sudo sed -i "s/setupadmin/$NEW_USER" /etc/sddm.conf.d/autologin.conf
 sudo cp /etc/sudoers.d/setupadmin /etc/sudoers.d/$NEW_USER
 sudo rm -f /home/setupadmin/.config
 # 次回起動時に setupadmin を完全消去する1回限りのサービスを有効化
