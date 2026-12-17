@@ -151,7 +151,7 @@ mount securityfs -t securityfs "$mountpoint/sys/kernel/security"
 
 # 【SDDM移行対応】lxdm から sddm に変更、不要なsudoを除去
 chroot ${mount_point}/writable/ /bin/bash -c "
-systemctl enable sddm
+systemctl enable lightdm
 systemctl enable firstboot-growroot.service
 systemctl enable NetworkManager.service
 systemctl enable systemd-timesyncd.service
@@ -161,7 +161,7 @@ systemctl enable systemd-timesyncd.service
 # User & Sudoers設定（タイポの修正とwheel自動有効化）
 # Arch Linuxでは標準で /etc/sudoers の wheel グループコメントアウトを解除します
 chroot ${mount_point}/writable/ /bin/bash -c "useradd -m -s /bin/bash setupadmin"
-chroot ${mount_point}/writable/ /bin/bash -c "usermod -aG wheel,users,video setupadmin"
+chroot ${mount_point}/writable/ /bin/bash -c "usermod -aG wheel,users,video,autologin setupadmin"
 sed -i 's/# %wheel ALL=(ALL:ALL) NOPASSWD: ALL/%wheel ALL=(ALL:ALL) NOPASSWD: ALL/' ${mount_point}/writable/etc/sudoers
 sed -i 's/# %wheel ALL=(ALL:ALL) ALL/%wheel ALL=(ALL:ALL) ALL/' ${mount_point}/writable/etc/sudoers
 echo 'setupadmin ALL=(ALL) NOPASSWD: ALL' >> ${mount_point}/writable/etc/sudoers.d/setupadmin
