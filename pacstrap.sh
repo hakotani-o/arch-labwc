@@ -11,7 +11,7 @@ sudo pacstrap ./mnt base vim sudo
 
 sudo pacman -S --noconfirm --root ./mnt \
     sddm labwc pcmanfm-qt qt6-wayland \
-    waybar qterminal vi \
+    waybar qterminal vi xfce4 xfce4-goodies \
     networkmanager network-manager-applet ttf-dejavu noto-fonts-cjk \
     pipewire-pulse alsa-utils pavucontrol zenity cloud-guest-utils \
     e2fsprogs gvfs udisks2 \
@@ -62,6 +62,7 @@ echo "ELECTRON_OZONE_PLATFORM_HINT=wayland" >> ./mnt/etc/environment
 #echo "XDG_CURRENT_DESKTOP=labwc" >> ./mnt/etc/environment
 echo "XDG_SESSION_TYPE=wayland" >> ./mnt/etc/environment
 
+sudo groupadd autologin
 sudo ./ai-wayland.sh
 
 kernel_version=$( ls ./mnt/boot/vmlinuz*| sed 's/vmlinuz-/ /'| sed 's/-aarch64-rockchip//' | awk '{ print $2 }' )
@@ -70,8 +71,8 @@ echo "kernel_version=$kernel_version" > /kernel_version
 yes | sudo pacman -Scc --root ./mnt 
 
 #sudo sed -i '$a NoDisplay=true' ./mnt/usr/share/xsessions/xfce.desktop
-#sudo sed -i '$a NoDisplay=true' ./mnt/usr/share/xsessions/lxqt.desktop
-#sudo sed -i '$a NoDisplay=true' ./mnt//usr/share/wayland-sessions/lxqt-wayland.desktop
+sudo sed -i '$a NoDisplay=true' ./mnt/usr/share/xsessions/lxqt.desktop
+sudo sed -i '$a NoDisplay=true' ./mnt//usr/share/wayland-sessions/lxqt-wayland.desktop
 
 cd mnt && sudo bsdtar -zcf /Arch-linux.rootfs.tar.gz --xattrs ./*
 cd ..
