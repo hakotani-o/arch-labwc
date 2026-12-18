@@ -30,12 +30,6 @@ fi
 rm -rf arm64
 mkdir arm64
 
-mem_size=$(free --giga | grep Mem | awk '{print $2}')
-if [ "$mem_size" -gt 3 ]; then
-    # OpenSSLとU-Bootを同時にビルドするため、tmpfsを3Gに拡張
-    sudo mount -t tmpfs -o size=3G tmpfs arm64
-fi
-
 # エラー終了時にも確実にアンマウント・後片付けするためのトラップ設定
 cleanup() {
     cd "$OLDPWD" 2>/dev/null || true
@@ -134,11 +128,3 @@ echo "Build succeeded! Flash command:"
 echo "dd if=u-boot-rockchip.bin of=/dev/sdX seek=1 bs=32k conv=fsync"
 
 cd ../..
-echo "DISK usage"
-df -h arm64
-if [ $mem_size -gt 2 ]; then
-        sudo umount arm64
-        sleep 2
-fi              
-rm -rf arm64
-
