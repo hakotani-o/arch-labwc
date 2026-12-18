@@ -43,8 +43,8 @@ sudo pacman -S --noconfirm --root ./mnt \
 
 
 # kernel (カスタムカーネルパッケージの流し込み)
-yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-2-rockchip-7.4.0-2-aarch64.pkg.tar.*
-yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-2-rockchip-headers-7.4.0-2-aarch64.pkg.tar.*
+yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-4-rockchip-7.4.0-4-aarch64.pkg.tar.*
+yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-4-rockchip-headers-7.4.0-4-aarch64.pkg.tar.*
 
 # u-boot-update
 sudo tar zxvf /u-boot-menu-4.2.4.tar.gz -C ./mnt/
