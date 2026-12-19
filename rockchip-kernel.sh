@@ -79,7 +79,6 @@ sed -i 's/^_srcname=linux-7.3/_srcname=linux-7.4-rc7/' PKGBUILD
 sed -i 's/^pkgver=7.3.8/pkgver=7.4.0/' PKGBUILD
 sed -i 's|https://www.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz|https://git.kernel.org/torvalds/t/linux-7.4-rc7.tar.gz|' PKGBUILD
 sed -i 's|        "https://www.kernel.org/pub/linux/kernel/v7.x/patch-${pkgver}.xz"|#        "https://www.kernel.org/pub/linux/kernel/v7.x/patch-${pkgver}.xz"|' PKGBUILD
-sed -i '/""\n/d' PKGBUILD
 
 sed -i 's/make prepare/\/home\/builder\/make-dot-config.sh/' PKGBUILD
 sed -i 's/pkgbase=linux-aarch64/pkgbase=linux-aarch64-rockchip/' PKGBUILD
@@ -94,6 +93,7 @@ cp linux-aarch64.install linux-aarch64-rockchip-${CURRENT_VERSION}-rockchip.inst
 cp linux-aarch64-chromebook.install linux-aarch64-rockchip-${CURRENT_VERSION}-rockchip-chromebook.install
 
 sed -i 's|default_image="/boot/initramfs-linux.img"|default_image="/boot/initrd.img-${ALL_kver}"|' linux.preset
+
 updpkgsums
 
 # ソースの展開とチェックサム更新
@@ -109,7 +109,7 @@ MAKEFLAGS="-j$(nproc)" makepkg -s 2>&1|tee ~/arch-build-log.txt
 
 EOF
 # === 一般ユーザーでの実行ここまで ===
-#rm /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-chromebook-[0-9]*-aarch64.pkg.tar*
+rm /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-chromebook-[0-9]*-aarch64.pkg.tar*
 # 出来上がったパッケージをコンテナのルート「/」に配置
 cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-[0-9]*-aarch64.pkg.tar.* /
 cp /home/builder/kernel-org/core/linux-aarch64/linux-aarch64-rockchip-[0-9]*-rockchip-headers-[0-9]*-aarch64.pkg.tar.* /

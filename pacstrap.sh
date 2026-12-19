@@ -10,19 +10,17 @@ sudo rm -rf ./mnt && sudo mkdir ./mnt
 sudo pacstrap ./mnt base vim sudo 
 
 sudo pacman -S --noconfirm --root ./mnt \
-    lightdm labwc pcmanfm-qt qt6-wayland \
-    waybar qterminal vi xfce4 xfce4-goodies \
+    lightdm lightdm-gtk-greeter labwc pcmanfm-qt qt6-wayland \
+    waybar qterminal vi xfce4 xfce4-goodies xdg-desktop-portal-wlr \
     networkmanager network-manager-applet ttf-dejavu noto-fonts-cjk \
     pipewire-pulse alsa-utils pavucontrol zenity cloud-guest-utils \
     e2fsprogs gvfs udisks2 \
-    mkinitcpio linux-firmware util-linux \
+    mkinitcpio linux-firmware util-linux python-secretstorage \
     xorg-xwayland ttf-font-awesome otf-font-awesome ttf-nerd-fonts-symbols \
-    adwaita-icon-theme hicolor-icon-theme python-secretstorage　\
-    awesome-terminal-fonts ttf-nerd-fonts-symbols grim slurp fcitx5 fcitx5-mozc
+    adwaita-icon-theme hicolor-icon-theme oxygen-icons \
+    awesome-terminal-fonts ttf-nerd-fonts-symbols grim slurp fcitx5 fcitx5-mozc 
 
-#lxqt-wayland-session \
-#    lxqt-config lxqt-notificationd \
-#    lxqt-policykit lxqt-runner lxqt-session \
+#    lxqt-wayland-session lxqt-config lxqt-notificationd  lxqt-policykit lxqt-runner lxqt-session 
 
 #[ LXqt +labwc ]
 # sudo pacman -S --noconfirm --root ./mnt \
@@ -43,8 +41,8 @@ sudo pacman -S --noconfirm --root ./mnt \
 
 
 # kernel (カスタムカーネルパッケージの流し込み)
-yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-4-rockchip-7.4.0-4-aarch64.pkg.tar.*
-yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-4-rockchip-headers-7.4.0-4-aarch64.pkg.tar.*
+yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-3-rockchip-7.4.0-3-aarch64.pkg.tar.*
+yes | sudo pacman -U --root ./mnt /linux-aarch64-rockchip-7.4.0-3-rockchip-headers-7.4.0-3-aarch64.pkg.tar.*
 
 # u-boot-update
 sudo tar zxvf /u-boot-menu-4.2.4.tar.gz -C ./mnt/
@@ -71,8 +69,8 @@ echo "kernel_version=$kernel_version" > /kernel_version
 yes | sudo pacman -Scc --root ./mnt 
 
 #sudo sed -i '$a NoDisplay=true' ./mnt/usr/share/xsessions/xfce.desktop
-sudo sed -i '$a NoDisplay=true' ./mnt/usr/share/xsessions/lxqt.desktop
-sudo sed -i '$a NoDisplay=true' ./mnt//usr/share/wayland-sessions/lxqt-wayland.desktop
+#sudo sed -i '$a NoDisplay=true' ./mnt/usr/share/xsessions/lxqt.desktop
+#sudo sed -i '$a NoDisplay=true' ./mnt//usr/share/wayland-sessions/lxqt-wayland.desktop
 
 cd mnt && sudo bsdtar -zcf /Arch-linux.rootfs.tar.gz --xattrs ./*
 cd ..
