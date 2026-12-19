@@ -5,6 +5,9 @@ patch -p1 -i /aa.txt || true
 patch -p1 -i /bb.txt || true
 patch -p1 -i /cc.txt || true
 
+# 2026-12-19 hym8563.patch for rk3588-orangepi-5-plus.dts
+patch -p1 -i /hym8563.patch
+
 # TAMESI
 sed -i 's/INSTALL_DTBS_PATH="${pkgdir}\/boot\/dtbs"/INSTALL_DTBS_PATH="${pkgdir}\/boot\/dtbs\/$kernver"/' ../../PKGBUILD
 sed -i '/conflicts=/d' ../../PKGBUILD 
