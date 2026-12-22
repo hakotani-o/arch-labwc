@@ -36,24 +36,35 @@ jobs:
         run: sudo chown -R runner:runner ./*
 
       # ビルド情報をテキストファイルとして保存（Releaseのbodyの代わり）
-      - name: Create build info
-        run: |
-          cat << EOF > ./build-info.txt
-          Orange Pi 5 / 5 PLUS ディスクイメージ with Mesa for Rockchip
-          ビルド日時: ${{ steps.date.outputs.now }}
-          ベースカーネル: ${{ steps.kernel.outputs.kernel_version }}
-          # Mesa バージョン: ${{ steps.mesa.outputs.release_mesa_info }}
-          EOF
-          sudo chown -R runner:runner ./build-info.txt
+      #- name: Create build info
+      #  run: |
+      #    cat << EOF > ./build-info.txt
+      #    Orange Pi 5 / 5 PLUS ディスクイメージ with Mesa for Rockchip
+      #    ビルド日時: ${{ steps.date.outputs.now }}
+      #    ベースカーネル: ${{ steps.kernel.outputs.kernel_version }}
+      #    # Mesa バージョン: ${{ steps.mesa.outputs.release_mesa_info }}
+      #    EOF
+      #    sudo chown -R runner:runner ./build-info.txt
 
-      - name: Upload a disk image
-        uses: actions/upload-artifact@v4
+      - name: Create Release and Upload
+        uses: softprops/action-gh-release@v2
         with:
-          # 注意: Artifactのnameには「/」などの記号が使えないためハイフン等にします
-          name: Orange-Pi-5-5-PLUS-Disk-Image-Build-${{ github.run_number }}
-          path: |
-            ./*.pkg.tar.xz
-            ./*.img.xz
-            ./build-info.txt
-          retention-days: 30
-          if-no-files-found: error
+          # 実行するたびにユニークなタグ名（例: build-1, build-2...）を付けます
+          tag_name: build-${{ github.run_number }}
+          name: "Orange Pi 5 / 5-PLUS Disk Image Build ${{ github.run_number }}"
+          body: |
+            Arch linux Rockchip Wayland ディスクイメージ Orange Pi 5 / 5-PLUS 
+            ビルド日時: ${{ steps.date.outputs.now }}
+            カーネル : ${{ steps.kernel.outputs.kernel_version }}
+            ---
+                draft: false
+          prerelease: false
+          # ここに圧縮済みファイルのパスを指定します
+          files: |
+            ./Arch-linux-*img.xz
+            ./linux-aarch64-rockchip-7*
+            ./linux-aarch64-rockchip-headers-7*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+   
