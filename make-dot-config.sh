@@ -14,11 +14,11 @@ sed -i 's/echo "Installing modules..."/mv "${pkgdir}\/boot\/Image.gz" "${pkgdir}
 #sed -i 's/unset LDFLAGS/unset LDFLAGS\n export KCFLAGS="-mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve -fno-plt" \n/' ../../PKGBUILD
 sed -i 's/unset LDFLAGS/unset LDFLAGS\n export KCFLAGS=" -O3 -mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve -fno-plt" \n export MAKEFLAGS="V=1"\n/' ../../PKGBUILD
 
-wget https://raw.githubusercontent.com/armbian/build/refs/heads/main/patch/kernel/archive/rockchip64-7.4/rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
-wget https://raw.githubusercontent.com/armbian/build/refs/heads/main/patch/kernel/archive/rockchip64-7.4/rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
+# wget https://raw.githubusercontent.com/armbian/build/refs/heads/main/patch/kernel/archive/rockchip64-7.4/rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
+# wget https://raw.githubusercontent.com/armbian/build/refs/heads/main/patch/kernel/archive/rockchip64-7.4/rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
 
-patch -p1 -i rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
-patch -p1 -i rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
+# patch -p1 -i rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
+# patch -p1 -i rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
 
 #make defconfig
 cat ../../config > config
