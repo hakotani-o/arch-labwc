@@ -61,9 +61,8 @@ jobs:
           prerelease: false
           # ここに圧縮済みファイルのパスを指定します
           files: |
-            ./Arch-linux-*img.xz
-            ./linux-aarch64-rockchip-7*
-            #./linux-aarch64-rockchip-headers-7*
+            ./Arch-linux-aarch64-orangepi-5-*img.*
+            ./linux-aarch64-rockchip-7*-aarch64.pkg.tar.*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
