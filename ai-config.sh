@@ -1,5 +1,5 @@
 #!/bin/bash
-set -x
+
 
 sed -i '/_AC97_/d' config
 sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
