@@ -74,11 +74,6 @@ echo "---------------------------------------------------"
 # 3. 巨大なデバッグ情報を無効化してメモリ不足・容量圧迫を回避
 # 4. make olddefconfig で新パラメータを自動補完し、configファイルとして確定させる
 # =========================================================
-# 7.5
-sed -i 's/^_srcname=linux-7.3/_srcname=linux-7.4-rc7/' PKGBUILD
-sed -i 's/^pkgver=7.3.8/pkgver=7.4.0/' PKGBUILD
-sed -i 's|https://www.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz|https://git.kernel.org/torvalds/t/linux-7.4-rc7.tar.gz|' PKGBUILD
-sed -i 's|        "https://www.kernel.org/pub/linux/kernel/v7.x/patch-${pkgver}.xz"|#        "https://www.kernel.org/pub/linux/kernel/v7.x/patch-${pkgver}.xz"|' PKGBUILD
 
 sed -i 's/make prepare/\/home\/builder\/make-dot-config.sh/' PKGBUILD
 sed -i 's/pkgbase=linux-aarch64/pkgbase=linux-aarch64-rockchip/' PKGBUILD
