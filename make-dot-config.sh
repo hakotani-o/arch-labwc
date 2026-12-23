@@ -16,7 +16,7 @@ sed -i 's/unset LDFLAGS/unset LDFLAGS\n export KCFLAGS=" -O3 -mcpu=cortex-a76.co
 
 wget https://github.com/armbian/build/blob/main/patch/kernel/archive/rockchip64-7.4/rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
 wget https://github.com/armbian/build/blob/main/patch/kernel/archive/rockchip64-7.4/rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
-
+exit 5
 #make defconfig
 cat ../../config > config
 
