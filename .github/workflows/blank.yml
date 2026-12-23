@@ -63,7 +63,7 @@ jobs:
           files: |
             ./Arch-linux-*img.xz
             ./linux-aarch64-rockchip-7*
-            ./linux-aarch64-rockchip-headers-7*
+            #./linux-aarch64-rockchip-headers-7*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
