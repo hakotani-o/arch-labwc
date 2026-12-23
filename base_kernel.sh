@@ -31,14 +31,12 @@ sudo pacstrap ./base_camp base sudo arch-install-scripts archlinux-keyring base-
 
 # ARCH-ORG
 # 設定ファイルとスクリプトをコンテナへコピー
-sudo cp ??.txt ./base_camp
-sudo cp hym8563.patch ./base_camp
-sudo cp rockchip-kernel.sh my-add.txt make-dot-config.sh ./base_camp
+sudo cp ??.txt gpu-devfreq.patch hym8563.patch ./base_camp
+sudo cp rockchip-kernel.sh my-add.txt make-dot-config.sh ai-config.sh ./base_camp
 # --as-pid2 を削除し、コンテナを起動
 sudo systemd-nspawn -D ./base_camp --resolv-conf=replace-host /rockchip-kernel.sh /my-add.txt /make-dot-config.sh
 
 # 成果物の名前が .pkg.tar.zst になっている可能性を考慮して修正
-
 cp base_camp/linux-aarch64-rockchip-*.pkg.tar.* .
 cp base_camp/arch-build-log.txt .
 cp base_camp/Config-chg .
