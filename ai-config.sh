@@ -1,6 +1,10 @@
 #!/bin/bash
+set -eE
+set -x
 
-
+sed -i '/^CONFIG_NET_ACT_SAMPLE=/d' config
+sed -i '/^CONFIG_NET_ACT_IFE=/d' config
+sed -i '/^CONFIG_MTD_RAW_NAND=/d' config
 sed -i '/_AC97_/d' config
 sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
 sed -i '/^CONFIG_INFINIBAND/d' config
@@ -47,14 +51,14 @@ sed -i '/^CONFIG_CGROUP_RDMA=/d' config
 #   ./scripts/config --disable ACPI
 
 # 4. RK3588（ARMv8.2）に物理搭載されていないARMv8.5+拡張機能をオフ
-sed -i '/^CONFIG_ARM64_MTE=d/' config
-sed -i '/^CONFIG_ARM64_SME=d/' config
-sed -i '/^CONFIG_ARM64_GCS=d/' config
+sed -i '/^CONFIG_ARM64_MTE=/d' config
+sed -i '/^CONFIG_ARM64_SME=/d' config
+sed -i '/^CONFIG_ARM64_GCS=/d' config
 
 # 5. セキュリティ緩和策（Spectre/KPTI等）のオーバーヘッドをカーネルレベルで解除
 # ※通常のセキュリティ保護を残したい場合は、この行だけ外してextlinux.conf側で調整
 #してください
-sed -i '/CONFIG_CPU_MITIGATIONS=d/' config
+sed -i '/CONFIG_CPU_MITIGATIONS=/d' config
 
 # 1. メモリ・プリエンプト・リストの重いデバッグ検査を完全停止（効果絶大）
 sed -i '/CONFIG_DEBUG_VM=/d' config
