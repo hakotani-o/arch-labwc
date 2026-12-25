@@ -5,6 +5,7 @@ set -x
 sed -i '/^CONFIG_NET_ACT_SAMPLE=/d' config
 sed -i '/^CONFIG_NET_ACT_IFE=/d' config
 sed -i '/^CONFIG_MTD_RAW_NAND=/d' config
+
 sed -i '/_AC97_/d' config
 sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
 sed -i '/^CONFIG_INFINIBAND/d' config
