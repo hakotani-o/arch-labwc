@@ -2547,7 +2547,7 @@ sed -i '/^CONFIG_USB_RTL8150=/d' config
 sed -i '/^CONFIG_USB_NET_ZAURUS=/d' config
 sed -i '/^CONFIG_USB_NET_GL620A=/d' config
 sed -i '/^CONFIG_USB_NET_NET1080=/d' config
-sed -i '/^CONFIG_USB_NET_PLUSB=/d' config/d' config
+sed -i '/^CONFIG_USB_NET_PLUSB=/d' config
 
 # --- [ サブセット機能：丸ごと無効化でOK ] ---
 sed -i '/^CONFIG_USB_NET_CDC_SUBSET=/d' config
