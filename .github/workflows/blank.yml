@@ -57,8 +57,7 @@ jobs:
             ビルド日時: ${{ steps.date.outputs.now }}
             カーネル : ${{ steps.kernel.outputs.kernel_version }}
             ---
-            rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch
-            rk3588-1235-media-synopsys-hdmirx-reset-audio-on-enable.patch
+            2026-12-26 CMA 256 -> 512
             ---
                 draft: false
           prerelease: false
