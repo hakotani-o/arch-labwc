@@ -2,7 +2,9 @@
 set -eE
 
 
-sed -i '/^CONFIG_MICROCHIP_PHY=/d' config
+sed -i '/^CONFIG_NET_VENDOR_NEBULA_MATRIX=/d' config
+sed -i '/^CONFIG_SND_SOC_RK3288_HDMI_ANALOG=/d' config
+sed -i '/^CONFIG_SND_SOC_RK3399_GRU_SOUND=/d' config
 sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
 sed -i '/^CONFIG_MMC_USHC=/d' config
 sed -i '/^CONFIG_MMC_USDHI6ROL0=/d' config
@@ -11,27 +13,32 @@ sed -i '/^CONFIG_MMC_TIFM_SD=/d' config
 sed -i '/^CONFIG_MMC_SPI=/d' config
 sed -i '/^CONFIG_MMC_VIA_SDMMC=/d' config
 sed -i '/^CONFIG_MMC_CB710=/d' config
-
 sed -i '/^CONFIG_NET_ACT_SAMPLE=/d' config
 sed -i '/^CONFIG_NET_ACT_IFE=/d' config
-sed -i '/^CONFIG_MTD_RAW_NAND=/d' config
+sed -i '/^CONFIG_USB_LAN78XX=/d' config
+sed -i '/^CONFIG_VIDEO_CAMERA_LENS=/d' config
+sed -i '/^CONFIG_AUXDISPLAY=/d' config
+sed -i '/^CONFIG_DRM_PANEL_SAMSUNG_S6D7AA0=/d' config
+sed -i '/^CONFIG_BACKLIGHT_LP855X=/d' config
+sed -i '/^CONFIG_BACKLIGHT_ARCXCNN=/d' config
+sed -i '/^CONFIG_ARM_RK3399_DMC_DEVFREQ=/d' config
+sed -i '/^CONFIG_PHY_NXP_PTN3222=/d' config
+sed -i '/^CONFIG_MULTIPLEXER=/d' config
+sed -i '/^CONFIG_MUX_GPIO=/d' config
+sed -i '/^CONFIG_AHCI=/d' config
+sed -i '/^CONFIG_AUDIT=/d' config
+
 
 sed -i '/_AC97_/d' config
-sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
 sed -i '/^CONFIG_INFINIBAND/d' config
 sed -i '/^CONFIG_SND_SOC_FSL_/d' config
-sed -i '/^CONFIG_SND_HDA/d' config
 sed -i '/^CONFIG_SND_SOC_IMX_AUDMUX/d' config
 sed -i '/^CONFIG_DRM_LONTIUM_LT8912B/d' config
 sed -i '/^CONFIG_DRM_LONTIUM_LT9611/d' config
 sed -i '/^CONFIG_DRM_LONTIUM_LT9611UXC/d' config
 sed -i '/^CONFIG_DRM_TOSHIBA_TC358767/d' config
 sed -i '/^CONFIG_DRM_TI_TFP410/d' config
-# dont delete CONFIG_DRM_TI_SN65DSI86
-#sed -i '/^CONFIG_DRM_TI_SN65DSI86/d' config
 sed -i '/^CONFIG_DRM_I2C_ADV7511/d' config
-sed -i '/^CONFIG_DRM_BOCHS/d' config
-sed -i '/^CONFIG_DRM_CIRRUS_QEMU/d' config
 sed -i '/^CONFIG_DRM_LIMA/d' config
 
 sed -i '/^CONFIG_BROADCOM_PHY/d' config
@@ -41,19 +48,16 @@ sed -i '/^CONFIG_BCM87XX_PHY/d' config
 sed -i '/^CONFIG_MICROCHIP_PHY/d' config
 
 # 1. システムコール・リスト操作・デバッグ系の実行時オーバーヘッドを排除
-sed -i '/^CONFIG_AUDIT=/d' config
+#### Ubuntu need dont delete.
+#### sed -i '/^CONFIG_AUDIT=/d' config
 sed -i '/^CONFIG_DEBUG_LIST=/d' config
-sed -i '/^CONFIG_DYNAMIC_DEBUG=/d' config
 sed -i '/^CONFIG_DEBUG_MISC=/d' config
 sed -i '/^CONFIG_PM_DEBUG=/d' config
-sed -i '/^CONFIG_RCU_TORTURE_TEST=/d' config
-sed -i '/^CONFIG_TORTURE_TEST=/d' config
 
 # 2. プロファイリング・仮想化・ダンプ系の不要なフックを削除
 sed -i '/^CONFIG_PROFILING=/d' config
 sed -i '/^CONFIG_CHECKPOINT_RESTORE=/d' config
 sed -i '/^CONFIG_KEXEC=/d' config
-sed -i '/^CONFIG_PARAVIRT=/d' config
 sed -i '/^CONFIG_CGROUP_HUGETLB=/d' config
 sed -i '/^CONFIG_CGROUP_RDMA=/d' config
 
@@ -72,41 +76,25 @@ sed -i '/^CONFIG_ARM64_GCS=/d' config
 sed -i '/CONFIG_CPU_MITIGATIONS=/d' config
 
 # 1. メモリ・プリエンプト・リストの重いデバッグ検査を完全停止（効果絶大）
-sed -i '/CONFIG_DEBUG_VM=/d' config
-sed -i '/CONFIG_DEBUG_VM_PGTABLE=/d' config
-sed -i '/CONFIG_DEBUG_VM_IRQSOFF=/d' config
 sed -i '/CONFIG_DEBUG_PREEMPT=/d' config
-sed -i '/CONFIG_DEBUG_LIST=/d' config
 sed -i '/CONFIG_LIST_HARDENED=/d' config
 sed -i '/CONFIG_SLUB_DEBUG=/d' config
 sed -i '/CONFIG_DYNAMIC_DEBUG=/d' config
-sed -i '/CONFIG_DEBUG_MISC=/d' config
-sed -i '/CONFIG_PM_DEBUG=/d' config
 sed -i '/CONFIG_KGDB=/d' config
 sed -i '/CONFIG_KPROBES=/d' config
 sed -i '/CONFIG_UPROBES=/d' config
 sed -i '/CONFIG_FTRACE=/d' config
 sed -i '/CONFIG_TRACING=/d' config
-sed -i '/CONFIG_RCU_TORTURE_TEST=/d' config
-sed -i '/CONFIG_TORTURE_TEST=/d' config
 
 # 2. システムコール監査・過剰な統計計測・プロファイリングのオーバーヘッドを排除
-sed -i '/CONFIG_AUDIT=/d' config
-sed -i '/CONFIG_PROFILING=/d' config
-sed -i '/CONFIG_CHECKPOINT_RESTORE=/d' config
-sed -i '/CONFIG_KEXEC=/d' config
 sed -i '/CONFIG_SCHEDSTATS=/d' config
-sed -i '/CONFIG_TASK_DELAY_ACCT=/d' config
-sed -i '/CONFIG_TASK_XACCT=/d' config
-sed -i '/CONFIG_TASK_IO_ACCOUNTING=/d' config
 sed -i '/CONFIG_BSD_PROCESS_ACCT=/d' config
-sed -i '/CONFIG_TASKSTATS=/d' config
 sed -i '/CONFIG_PSI=/d' config
 sed -i '/CONFIG_IRQ_TIME_ACCOUNTING=/d' config
 sed -i '/CONFIG_PARAVIRT=/d' config
 sed -i '/CONFIG_KVM=/d' config
 sed -i '/CONFIG_HIBERNATION=/d' config
-sed -i '/CONFIG_ACPI=/d' config
+### TAMESI sed -i '/CONFIG_ACPI=/d' config
 
 # 3. Rockchip (RK3588) 以外の不要な他社SoCプラットフォームを一括オフ
 sed -i '/CONFIG_ARCH_SUNXI=/d' config
@@ -130,14 +118,12 @@ sed -i '/CONFIG_ARCH_XGENE=/d' config
 # 4. 黄金設定（16Kページ・低遅延プリエンプション・1000Hz・性能ガバナー）を適用
 sed -i '/CONFIG_ARM64_4K_PAGES=/d' config
 sed -i '/CONFIG_ARM64_64K_PAGES=/d' config
-sed -i '/CONFIG_PREEMPT_DYNAMIC=/d' config
 
 # 5. （任意）セキュリティ緩和策のオーバーヘッドも解除する場合
 # ./scripts/config --file config -d CPU_MITIGATIONS
 
 # ----------------------------------------------------------------
 # Misc devices
-#(※すでに is not set になっている HMC6352、DS1682、LATTICE_ECP3_CONFIG、DW_XDATA_PCIE もそのまま無効で問題ありません)
 
 sed -i '/CONFIG_APDS9802ALS=/d' config
 sed -i '/CONFIG_ISL29003=/d' config
@@ -145,6 +131,10 @@ sed -i '/CONFIG_ISL29020=/d' config
 sed -i '/CONFIG_SENSORS_TSL2550=/d' config
 sed -i '/CONFIG_SENSORS_BH1770=/d' config
 sed -i '/CONFIG_PCI_ENDPOINT_TEST=/d' config
+
+sed -i '/CONFIG_TIFM_CORE=/d' config
+sed -i '/CONFIG_TIFM_7XX1=/d' config
+sed -i '/CONFIG_ENCLOSURE_SERVICES=/d' config
 
 # EEPROM support
 sed -i '/CONFIG_EEPROM_MAX6875=/d' config
@@ -166,7 +156,6 @@ sed -i '/CONFIG_SCSI_SAS_LIBSAS=/d' config
 sed -i '/CONFIG_SCSI_SAS_ATA=/d' config
 sed -i '/CONFIG_SCSI_SAS_HOST_SMP=/d' config
 sed -i '/CONFIG_SCSI_SRP_ATTRS=/d' config
-#(※すでに is not set になっている CONFIG_SCSI_ISCSI_ATTRS もそのまま無効で問題あ>りません)
 
 
 sed -i '/CONFIG_SCSI_LOWLEVEL=/d' config
@@ -213,6 +202,9 @@ sed -i '/CONFIG_MTD_CFI_UTIL=/d' config
 sed -i '/CONFIG_MTD_PHYSMAP=/d' config
 sed -i '/CONFIG_MTD_RAW_NAND=/d' config
 sed -i '/CONFIG_MTD_NAND_CORE=/d' config
+sed -i '/CONFIG_MTD_NAND_ECC=/d' config
+sed -i '/CONFIG_MTD_NAND_ECC_SW_HAMMING=/d' config
+sed -i '/CONFIG_MTD_NAND_ECC_SW_BCH=/d' config
 sed -i '/CONFIG_MTD_UBI=/d' config
 sed -i '/CONFIG_BLK_DEV_NULL_BLK=/d' config
 sed -i '/CONFIG_BLK_DEV_DRBD=/d' config
@@ -248,8 +240,6 @@ sed -i '/CONFIG_NET_FAILOVER=/d' config
 sed -i '/CONFIG_MAC80211_HWSIM=/d' config
 sed -i '/CONFIG_SLIP=/d' config
 sed -i '/CONFIG_RTLWIFI_DEBUG=/d' config
-sed -i '/CONFIG_RTL8180=/d' config
-sed -i '/CONFIG_RTL8187=/d' config
 sed -i '/CONFIG_MDIO_BCM_UNIMAC=/d' config
 sed -i '/CONFIG_IEEE802154_DRIVERS=/d' config
 sed -i '/CONFIG_RTW89_8852CE=/d' config
@@ -260,15 +250,8 @@ sed -i '/CONFIG_RTW88_8822CE=/d' config
 sed -i '/CONFIG_RTW88_8821CU=/d' config
 sed -i '/CONFIG_RTW88_8822BU=/d' config
 # AP6275P などの Broadcom カードを使わないなら親ごと無効化できます
-sed -i '/CONFIG_VMXNET3=/d' config
-sed -i '/CONFIG_NET_FAILOVER=/d' config
-sed -i '/CONFIG_MAC80211_HWSIM=/d' config
-sed -i '/CONFIG_SLIP=/d' config
-sed -i '/CONFIG_RTLWIFI_DEBUG=/d' config
 sed -i '/CONFIG_RTL8180=/d' config
 sed -i '/CONFIG_RTL8187=/d' config
-sed -i '/CONFIG_MDIO_BCM_UNIMAC=/d' config
-sed -i '/CONFIG_IEEE802154_DRIVERS=/d' config
 sed -i '/CONFIG_WLAN_VENDOR_BROADCOM=/d' config
 sed -i '/CONFIG_RTL_CARDS=/d' config
 sed -i '/CONFIG_RTL8XXXU=/d' config
@@ -326,17 +309,15 @@ sed -i '/CONFIG_USB_PWC=/d' config
 sed -i '/CONFIG_USB_S2255=/d' config
 sed -i '/CONFIG_VIDEO_USBTV=/d' config
 
-# Framebuffer / Sound の不要ドライバ削減（HDMI音声・ES8316・USBオーディオ・NPUは
-#完全維持）
+# Framebuffer / Sound の不要ドライバ削減（HDMI音声・ES8328・USBオーディオ・NPUは完全維持）
 sed -i '/CONFIG_FB_VIRTUAL=/d' config
 sed -i '/CONFIG_SND_MPU401=/d' config
 sed -i '/CONFIG_SND_MTPAV=/d' config
 sed -i '/CONFIG_SND_SERIAL_U16550=/d' config
 sed -i '/CONFIG_SND_SOC_LPASS_MACRO_COMMON=/d' config
 sed -i '/CONFIG_SND_SOC_DA7219=/d' config
-sed -i '/CONFIG_SND_SOC_RT5514=/d' config
 sed -i '/CONFIG_SND_SOC_MAX98357A=/d' config
-sed -i '/CONFIG_SND_SOC_ES8328=/d' config
+sed -i '/CONFIG_SND_SOC_ES8316=/d' config
 
 # USB / HID の不要ドライバ削減（DWC3, XHCI, EHCI, Type-C FUSB302, USBシリアルは>完全維持
 sed -i '/CONFIG_USB_MUSB_HDRC=/d' config
@@ -440,10 +421,8 @@ sed -i '/CONFIG_CRYPTO_TWOFISH=/d' config
 # -------------------------------------------------------------
 
 # config I want to try a new PART 3 2026 11 03 -----------------
-sed -i '/^CONFIG_DEBUG_PREEMPT/d' config
 
 # iotop コマンドなど、プロセスごとの詳細なI/O使用量をリアルタイム表示するツールが一部機能しなくなります。
-sed -i '/^CONFIG_SCHEDSTATS=/d' config
 
 sed -i '/^CONFIG_TASKSTATS=/d' config
 sed -i '/^CONFIG_TASK_DELAY_ACCT=/d' config
@@ -451,19 +430,14 @@ sed -i '/^CONFIG_TASK_XACCT=/d' config
 sed -i '/^CONFIG_TASK_IO_ACCOUNTING=/d' config
 
 # システム全体の負荷を調べるのに必要かもしれない
-sed -i '/^CONFIG_PSI=/d' config
 
-sed -i '/^CONFIG_BSD_PROCESS_ACCT=/d' config
 sed -i '/^CONFIG_BSD_PROCESS_ACCT_V3=/d' config
-sed -i '/^CONFIG_IRQ_TIME_ACCOUNTING=/d' config
 sed -i '/^CONFIG_STACKTRACE=/d' config
 sed -i '/^CONFIG_LOCK_DEBUGGING_SUPPORT=/d' config
 sed -i '/^CONFIG_SCHED_INFO=/d' config
 sed -i '/^CONFIG_DEBUG_VM=/d' config
 sed -i '/^CONFIG_DEBUG_VM_PGTABLE=/d' config
 sed -i '/^CONFIG_DEBUG_VM_IRQSOFF=/d' config
-sed -i '/^CONFIG_SLUB_DEBUG=/d' config
-sed -i '/^CONFIG_KGDB=/d' config
 
 # config I want to try a new PART 3 -----------------
 
@@ -489,7 +463,6 @@ sed -i '/^CONFIG_DP83848_PHY=/d' config
 sed -i '/^CONFIG_DP83867_PHY=/d' config
 sed -i '/^CONFIG_VITESSE_PHY=/d' config
 
-sed -i '/^CONFIG_NET_FAILOVER=/d' config
 sed -i '/^CONFIG_WLAN_VENDOR_ST=/d' config
 sed -i '/^CONFIG_WLAN_VENDOR_RSI=/d' config
 sed -i '/^CONFIG_WLAN_VENDOR_ATMEL=/d' config
@@ -503,21 +476,12 @@ sed -i '/^CONFIG_GPIO_MAX732X=/d' config
 sed -i '/^CONFIG_ALIM7101_WDT=/d' config
 sed -i '/^CONFIG_I6300ESB_WDT=/d' config
 
-sed -i '/^CONFIG_DRM_LONTIUM_LT8912B=/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT9611=/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT9611UXC=/d' config
 sed -i '/^CONFIG_DRM_NXP_PTN3460=/d' config
 sed -i '/^CONFIG_DRM_PARADE_PS8622=/d' config
 sed -i '/^CONFIG_DRM_PARADE_PS8640=/d' config
 sed -i '/^CONFIG_DRM_SIL_SII8620=/d' config
 sed -i '/^CONFIG_DRM_SII902X=/d' config
-sed -i '/^CONFIG_DRM_TOSHIBA_TC358767=/d' config
-sed -i '/^CONFIG_DRM_TI_TFP410=/d' config
-
-# Dont delete CONFIG_DRM_TI_SN65DSI86 build error occurs.
-##########CONFIG_DRM_TI_SN65DSI86=
-
-sed -i '/^CONFIG_DRM_I2C_ADV7511=/d' config
+sed -i '/^CONFIG_DRM_TI_SN65DSI86=/d' config
 sed -i '/^CONFIG_DRM_BOCHS=/d' config
 sed -i '/^CONFIG_DRM_CIRRUS_QEMU=/d' config
 sed -i '/^CONFIG_FB_SSD1307=/d' config
@@ -596,7 +560,6 @@ sed -i '/^CONFIG_SND_SOC_SGTL5000=/d' config
 sed -i '/^CONFIG_SND_SOC_WM8962=/d' config
 sed -i '/^CONFIG_SND_SOC_WM8978=/d' config
 
-sed -i '/^CONFIG_INFINIBAND=/d' config
 sed -i '/^CONFIG_AD74413R=/d' config
 sed -i '/^CONFIG_IIO_RESCALE=/d' config
 sed -i '/^CONFIG_AD8366=/d' config
@@ -639,7 +602,6 @@ sed -i '/^CONFIG_SND_SOC_FSL_MICFIL=/d' config
 sed -i '/^CONFIG_SND_SOC_FSL_EASRC=/d' config
 # CONFIG_SND_SOC_FSL_XCVR is not set
 sed -i '/^CONFIG_SND_SOC_FSL_UTILS=/d' config
-sed -i '/^CONFIG_SND_SOC_IMX_AUDMUX=/d' config
 # end of Freescale
 
 #
@@ -660,6 +622,7 @@ sed -i '/^CONFIG_ADT7316=/d' config
 sed -i '/^CONFIG_AD9832=/d' config
 sed -i '/^CONFIG_AD9834=/d' config
 sed -i '/^CONFIG_AD5933=/d' config
+sed -i '/^CONFIG_AX88796B_PHY=/d' config
 sed -i '/^CONFIG_LSI_ET1011C_PHY=/d' config
 sed -i '/^CONFIG_MARVELL_PHY=/d' config
 sed -i '/^CONFIG_MARVELL_10G_PHY=/d' config
@@ -667,47 +630,29 @@ sed -i '/^CONFIG_MARVELL_10G_PHY=/d' config
 
 #------
 sed -i '/^CONFIG_PREEMPT_DYNAMIC=/d' config
-sed -i '/^CONFIG_KVM=/d' config
 sed -i '/^CONFIG_OCFS2_FS=/d' config
 sed -i '/^CONFIG_GFS2_FS=/d' config
 sed -i '/^CONFIG_DEBUG_KERNEL=/d' config
 sed -i '/^CONFIG_CEPH_FS=/d' config
 sed -i '/^CONFIG_MD=/d' config
-sed -i '/^CONFIG_FTRACE=/d' config
-sed -i '/^CONFIG_KPROBES=/d' config
 sed -i '/^CONFIG_MAGIC_SYSRQ=/d' config
 
 # config I want to try a new PART 4  -----------------
 
 
 # config I want to try a new PART 5 SOKO -----------------
-sed -i '/^CONFIG_ACPI=/d' config
-sed -i '/^CONFIG_AUDIT=/d' config
-sed -i '/^CONFIG_DEBUG_LIST=/d' config
-sed -i '/^CONFIG_DYNAMIC_DEBUG=/d' config
 sed -i '/^CONFIG_DYNAMIC_DEBUG_CORE=/d' config
-sed -i '/^CONFIG_DEBUG_MISC=/d' config
 sed -i '/^CONFIG_TORTURE_TEST=/d' config
 sed -i '/^CONFIG_RCU_TORTURE_TEST=/d' config
-sed -i '/^CONFIG_CHECKPOINT_RESTORE=/d' config
-sed -i '/^CONFIG_PROFILING=/d' config
 sed -i '/^CONFIG_PERF_EVENTS=/d' config
-sed -i '/^CONFIG_CGROUP_HUGETLB=/d' config
-sed -i '/^CONFIG_CGROUP_RDMA=/d' config
 sed -i '/^CONFIG_RD_BZIP2=/d' config
 sed -i '/^CONFIG_RD_LZMA=/d' config
 sed -i '/^CONFIG_RD_XZ=/d' config
 sed -i '/^CONFIG_RD_LZO=/d' config
 sed -i '/^CONFIG_RD_LZ4=/d' config
-sed -i '/^CONFIG_CPU_MITIGATIONS=/d' config
-sed -i '/^CONFIG_PM_DEBUG=/d' config
 sed -i '/^CONFIG_PM_TEST_SUSPEND=/d' config
 sed -i '/^CONFIG_PM_SLEEP_DEBUG=/d' config
-sed -i '/^CONFIG_PARAVIRT=/d' config
 sed -i '/^CONFIG_PARAVIRT_TIME_ACCOUNTING=/d' config
-sed -i '/^CONFIG_ARM64_MTE=/d' config
-sed -i '/^CONFIG_ARM64_SME=/d' config
-sed -i '/^CONFIG_ARM64_GCS=/d' config
 
 # config I want to try a new PART 5 SOKO -----------------
 
@@ -833,6 +778,9 @@ sed -i '/^CONFIG_DRM_PANEL_VISIONOX_VTDR6130=/d' config
 sed -i '/^CONFIG_SND_HDA=/d' config
 sed -i '/^CONFIG_SND_HDA_INTEL=/d' config
 sed -i '/^CONFIG_SND_HDA_CORE=/d' config
+sed -i '/^CONFIG_SND_HDA_ACPI=/d' config
+sed -i '/^CONFIG_SND_SOC_HDAC_HDA=/d' config
+sed -i '/^CONFIG_SND_HDA_TEGRA=/d' config
 
 sed -i '/^CONFIG_PCS_XPCS=/d' config
 
@@ -938,7 +886,6 @@ sed -i '/^CONFIG_DVB_STB0899=/d' config
 sed -i '/^CONFIG_DVB_STB6100=/d' config
 sed -i '/^CONFIG_DVB_STV090x=/d' config
 sed -i '/^CONFIG_DVB_STV0910=/d' config
-sed -i '/^CONFIG_DVB_STV6110x=/d' config
 sed -i '/^CONFIG_DVB_STV6111=/d' config
 sed -i '/^CONFIG_DVB_DRXK=/d' config
 sed -i '/^CONFIG_DVB_MN88472=/d' config
@@ -1133,6 +1080,8 @@ sed -i '/^CONFIG_NET_VENDOR_BROCADE=/d' config
 sed -i '/^CONFIG_NET_VENDOR_TI=/d' config
 sed -i '/^CONFIG_AMD_XGBE=/d' config
 sed -i '/^CONFIG_NET_XGENE=/d' config
+# REALTEK need
+### sed -i '/^CONFIG_NET_VENDOR_REALTEK=y/d' config
 sed -i '/^CONFIG_NET_VENDOR_ASIX=/d' config
 
 sed -i '/^CONFIG_WLAN_VENDOR_INTEL=/d' config
@@ -1224,7 +1173,6 @@ sed -i '/^CONFIG_AT803X_PHY=/d' config
 sed -i '/^CONFIG_QSEMI_PHY=/d' config
 sed -i '/^CONFIG_SMSC_PHY=/d' config
 sed -i '/^CONFIG_STE10XP=/d' config
-sed -i '/^CONFIG_MOTORCOMM_PHY=m/d' config
 #
 # WLAN PHY device drivers
 #
@@ -1394,7 +1342,6 @@ sed -i '/^CONFIG_SSB_DRIVER_PCICORE_POSSIBLE=/d' config
 sed -i '/^CONFIG_SSB_DRIVER_PCICORE=/d' config
 sed -i '/^CONFIG_SSB_DRIVER_GPIO=/d' config
 sed -i '/^CONFIG_BCMA_POSSIBLE=/d' config
-sed -i '/^CONFIG_BCMA=/d' config
 sed -i '/^CONFIG_BCMA_BLOCKIO=/d' config
 sed -i '/^CONFIG_BCMA_HOST_PCI_POSSIBLE=/d' config
 sed -i '/^CONFIG_BCMA_HOST_PCI=/d' config
@@ -1453,6 +1400,7 @@ sed -i '/^CONFIG_RC_CORE=/d' config
 sed -i '/^CONFIG_MEDIA_CEC_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_SUBDRV_AUTOSELECT=/d' config
 
+sed -i '/^CONFIG_MEDIA_CAMERA_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_RADIO_SUPPORT=/d' config
@@ -2407,7 +2355,6 @@ sed -i '/^CONFIG_IIO_TIGHTLOOP_TRIGGER=/d' config
 sed -i '/^CONFIG_IIO_SYSFS_TRIGGER=/d' config
 # end of Triggers - standalone
 
-
 #
 # Digital potentiometers
 # not need
@@ -2425,7 +2372,6 @@ sed -i '/^CONFIG_MCP41010=/d' config
 sed -i '/^CONFIG_TPL0102=/d' config
 # CONFIG_X9250 is not set
 # end of Digital potentiometers
-
 
 #
 # Digital potentiostats
@@ -2470,7 +2416,6 @@ sed -i '/^CONFIG_ZPA2326_SPI=/d' config
 # CONFIG_ADP810 is not set
 # end of Pressure sensors
 
-
 #
 # Lightning sensors
 #
@@ -2501,7 +2446,6 @@ sed -i '/^CONFIG_VL53L0X_I2C=/d' config
 # CONFIG_VL53L1X_I2C is not set
 # CONFIG_AW96103 is not set
 # end of Proximity and distance sensors
-
 
 #
 # Resolver to digital converters
@@ -2544,16 +2488,18 @@ sed -i '/^CONFIG_USB_NET_ZAURUS=/d' config
 sed -i '/^CONFIG_USB_NET_GL620A=/d' config
 sed -i '/^CONFIG_USB_NET_NET1080=/d' config
 sed -i '/^CONFIG_USB_NET_PLUSB=/d' config
+sed -i '/^CONFIG_USB_NET_PLUSB=/d' config
 
 # --- [ サブセット機能：丸ごと無効化でOK ] ---
 sed -i '/^CONFIG_USB_NET_CDC_SUBSET=/d' config
-# （これに伴い、以下の=yになっていた項目も自動的に消えます）/d' config
+# （これに伴い、以下の=yになっていた項目も自動的に消えます
 sed -i '/^CONFIG_USB_ALI_M5632=/d' config
 sed -i '/^CONFIG_USB_AN2720=/d' config
 sed -i '/^CONFIG_USB_BELKIN=/d' config
 sed -i '/^CONFIG_USB_ARMLINUX=/d' config
 sed -i '/^CONFIG_USB_EPSON2888=/d' config
 sed -i '/^CONFIG_USB_KC2190=/d' config
+sed -i '/^CONFIG_USB_NET_SMSC95XX=/d' config
 
 ##### ----------- PART2 --------------#######
 # ニッチな通信の削除
