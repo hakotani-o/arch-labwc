@@ -1,11 +1,10 @@
 #!/bin/bash
 set -eE
 
-patch -p1 -i /aa.txt || true
-patch -p1 -i /bb.txt || true
-patch -p1 -i /cc.txt || true
+patch -p1 -i /aa.txt
+patch -p1 -i /bb.txt
+patch -p1 -i /cc.txt
 patch -p1 -i /hym8563.patch
-patch -p1 -i /gpu-devfreq.patch
 
 # TAMESI
 sed -i 's/INSTALL_DTBS_PATH="${pkgdir}\/boot\/dtbs"/INSTALL_DTBS_PATH="${pkgdir}\/boot\/dtbs\/$kernver"/' ../../PKGBUILD
